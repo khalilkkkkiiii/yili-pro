@@ -1,0 +1,989 @@
+/* ==========================================
+   易理解析智库 PRO - 暗色玄学主题
+   适配 OPPO Find N5 折叠屏等安卓设备
+   ========================================== */
+
+:root {
+  --bg-deep: #06060f;
+  --bg-primary: #0a0a1a;
+  --bg-card: #111128;
+  --bg-card-hover: #16163a;
+  --bg-input: #0d0d22;
+  --bg-overlay: rgba(4, 4, 15, 0.85);
+
+  --gold-primary: #d4a853;
+  --gold-light: #f0d48a;
+  --gold-dark: #a07830;
+  --gold-glow: rgba(212, 168, 83, 0.25);
+
+  --text-primary: #e8e4dc;
+  --text-secondary: #9a9480;
+  --text-muted: #5a5648;
+  --text-accent: #d4a853;
+
+  --border-subtle: rgba(212, 168, 83, 0.12);
+  --border-active: rgba(212, 168, 83, 0.4);
+
+  --green: #4ade80;
+  --red: #f87171;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(212, 168, 83, 0.06);
+  --shadow-glow: 0 0 30px rgba(212, 168, 83, 0.15);
+
+  --font-serif: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+}
+
+/* 背景画布 */
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================
+   顶部标题栏
+   ========================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(10, 10, 26, 0.98) 0%, rgba(10, 10, 26, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-top: var(--safe-top);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 32px;
+  line-height: 1;
+  animation: slowSpin 20s linear infinite;
+  filter: drop-shadow(0 0 8px var(--gold-glow));
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.logo-text h1 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   通用按钮
+   ========================================== */
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.btn:active::after {
+  opacity: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-light) 100%);
+  color: #0a0a1a;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 28px;
+  box-shadow: 0 4px 20px rgba(212, 168, 83, 0.3);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 10px rgba(212, 168, 83, 0.2);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-lg {
+  width: 100%;
+  padding: 16px;
+  font-size: 17px;
+  border-radius: var(--radius-lg);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+  color: #0a0a1a;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  width: 100%;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-active);
+  color: var(--gold-primary);
+  font-size: 13px;
+  padding: 8px 16px;
+}
+
+.btn-sm {
+  font-size: 12px;
+  padding: 6px 14px;
+}
+
+.btn-icon {
+  font-size: 20px;
+  transition: transform 0.3s;
+}
+
+.btn-primary:active .btn-icon {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   设置面板（抽屉式）
+   ========================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg-overlay);
+  display: flex;
+  justify-content: flex-end;
+  transition: opacity 0.3s;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.settings-drawer {
+  width: min(380px, 88vw);
+  height: 100%;
+  background: var(--bg-primary);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  overflow-y: auto;
+  padding-top: var(--safe-top);
+}
+
+.overlay:not(.hidden) .settings-drawer {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-header h2 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--gold-light);
+}
+
+.drawer-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   表单元素
+   ========================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="url"],
+textarea,
+select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  padding: 12px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9480' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--bg-input);
+  border: none;
+  border-radius: 3px;
+  outline: none;
+  padding: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+.input-with-toggle {
+  position: relative;
+}
+
+.input-with-toggle input {
+  padding-right: 44px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ==========================================
+   占卜体系选择标签
+   ========================================== */
+.system-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(212, 168, 83, 0.15), rgba(212, 168, 83, 0.08));
+  border-color: var(--gold-primary);
+  color: var(--gold-light);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+.tab-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================
+   卡片
+   ========================================== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-header h2 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ==========================================
+   主内容区
+   ========================================== */
+.main-content {
+  flex: 1;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: calc(16px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================
+   结果区域
+   ========================================== */
+.result-header {
+  position: sticky;
+  top: 56px;
+  background: var(--bg-card);
+  z-index: 10;
+}
+
+.result-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.result-content {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.result-content h1 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--gold-light);
+  margin: 24px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.result-content h1:first-child,
+.result-content h2:first-child {
+  margin-top: 0;
+}
+
+.result-content h2 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--gold-primary);
+  margin: 20px 0 10px;
+}
+
+.result-content h3 {
+  font-size: 15px;
+  color: var(--text-accent);
+  margin: 16px 0 8px;
+}
+
+.result-content p {
+  margin: 8px 0;
+}
+
+.result-content ul,
+.result-content ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.result-content li {
+  margin: 4px 0;
+}
+
+.result-content strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.result-content em {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.result-content blockquote {
+  border-left: 3px solid var(--gold-dark);
+  padding: 8px 16px;
+  margin: 12px 0;
+  background: rgba(212, 168, 83, 0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.result-content code {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.result-content hr {
+  border: none;
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 20px 0;
+}
+
+/* ==========================================
+   加载动画
+   ========================================== */
+.loading-section {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.loading-animation {
+  text-align: center;
+}
+
+.bagua-spinner {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spinPulse 3s ease-in-out infinite;
+}
+
+.bagua-spinner span {
+  font-size: 56px;
+  filter: drop-shadow(0 0 20px var(--gold-glow));
+}
+
+@keyframes spinPulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.loading-text {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.loading-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   历史记录
+   ========================================== */
+.history-card {
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.history-card:hover {
+  opacity: 1;
+}
+
+#historyToggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-arrow {
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: transform 0.3s;
+}
+
+.history-body.collapsed {
+  display: none;
+}
+
+.history-body:not(.collapsed) + .toggle-arrow,
+#historyToggle:has(+ .card-body:not(.collapsed)) .toggle-arrow {
+  transform: rotate(180deg);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.history-item:active {
+  background: var(--bg-card-hover);
+  border-color: var(--border-active);
+}
+
+.history-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.history-item-system {
+  font-size: 11px;
+  background: rgba(212, 168, 83, 0.12);
+  color: var(--gold-primary);
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+.history-item-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.history-item-question {
+  font-size: 14px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 16px;
+}
+
+/* ==========================================
+   页脚
+   ========================================== */
+.app-footer {
+  text-align: center;
+  padding: 20px 16px;
+  padding-bottom: calc(20px + var(--safe-bottom));
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   Toast 通知
+   ========================================== */
+.toast {
+  position: fixed;
+  bottom: calc(24px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-active);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 500;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.hidden {
+  display: none;
+}
+
+/* ==========================================
+   隐藏工具类
+   ========================================== */
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   滚动条美化
+   ========================================== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 2px;
+}
+
+/* ==========================================
+   折叠屏 & 大屏适配
+   ========================================== */
+@media (min-width: 600px) {
+  .main-content {
+    padding: 24px;
+  }
+
+  .card-body {
+    padding: 24px;
+  }
+
+  .system-tabs {
+    gap: 10px;
+  }
+
+  .tab-btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  .result-content {
+    font-size: 16px;
+  }
+
+  .logo-text h1 {
+    font-size: 20px;
+  }
+
+  .input-card .card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .input-card .card-body .form-group:first-child,
+  .input-card .card-body .form-group:nth-child(3),
+  .input-card .card-body .btn-lg {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .main-content {
+    padding: 32px;
+    max-width: 960px;
+  }
+
+  .card {
+    border-radius: var(--radius-xl);
+  }
+
+  .result-content h1 {
+    font-size: 22px;
+  }
+
+  .result-content h2 {
+    font-size: 19px;
+  }
+
+  .result-content {
+    column-count: 1;
+  }
+}
+
+/* OPPO Find N5 展开态 (~7.82英寸, 接近 1:1 比例) */
+@media (min-width: 700px) and (max-width: 1000px) and (min-height: 600px) {
+  .main-content {
+    max-width: 100%;
+    padding: 20px 32px;
+  }
+
+  .header-inner {
+    max-width: 100%;
+    padding: 14px 32px;
+  }
+
+  .result-content {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+}
+
+/* Viewport Segments API for foldable screens */
+@media (horizontal-viewport-segments: 2) {
+  .main-content {
+    max-width: 100%;
+    padding: 16px calc(env(viewport-segment-right 0 0, 50%) + 16px) 16px 16px;
+  }
+}
+
+/* 横屏模式 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app-header {
+    padding-top: 0;
+  }
+
+  .header-inner {
+    padding: 6px 16px;
+  }
+
+  .logo-icon {
+    font-size: 24px;
+  }
+
+  .logo-text h1 {
+    font-size: 15px;
+  }
+
+  .loading-animation {
+    padding: 20px;
+  }
+
+  .bagua-spinner {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 12px;
+  }
+
+  .bagua-spinner span {
+    font-size: 36px;
+  }
+}
+
+/* ==========================================
+   打印样式
+   ========================================== */
+@media print {
+  #bgCanvas,
+  .app-header,
+  .app-footer,
+  .input-card,
+  .history-card,
+  .result-actions,
+  #settingsOverlay {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: #333;
+  }
+
+  .result-card {
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* ==========================================
+   触控优化（Android）
+   ========================================== */
+@media (pointer: coarse) {
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .tab-btn {
+    min-height: 40px;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="url"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================
+   结果内容 h4 标题
+   ========================================== */
+.result-content h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-accent);
+  margin: 12px 0 6px;
+}
+
+/* ==========================================
+   流式输出光标动画
+   ========================================== */
+.streaming-cursor::after {
+  content: '▍';
+  animation: blink 1s step-end infinite;
+  color: var(--gold-primary);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

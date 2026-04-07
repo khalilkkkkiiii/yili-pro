@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="多维易理与神秘学解析智库 - 专业占卜师AI辅助工具">
+  <title>易理解析智库 PRO</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☯</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #06060f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+    .splash-screen.fade-out { opacity: 0; pointer-events: none; }
+    .splash-logo { font-size: 72px; animation: splashPulse 2s ease-in-out infinite; }
+    .splash-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 24px;
+      color: #d4a853;
+      margin-top: 16px;
+      letter-spacing: 6px;
+    }
+    .splash-sub { color: #5a5648; font-size: 12px; margin-top: 8px; letter-spacing: 2px; }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212,168,83,0.3)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(212,168,83,0.5)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 启动屏 -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">☯</div>
+    <div class="splash-title">易理智库</div>
+    <div class="splash-sub">PRO · 多维神秘学解析</div>
+  </div>
+
+  <!-- 背景粒子层 -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- 主容器 -->
+  <div id="app">
+    <!-- 顶部标题栏 -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo-group">
+          <span class="logo-icon">☯</span>
+          <div class="logo-text">
+            <h1>易理解析智库</h1>
+            <span class="logo-sub">PRO · 多维神秘学解析</span>
+          </div>
+        </div>
+        <button id="btnSettings" class="icon-btn" aria-label="设置">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 设置面板（抽屉） -->
+    <div id="settingsOverlay" class="overlay hidden">
+      <div class="settings-drawer">
+        <div class="drawer-header">
+          <h2>⚙️ API 设置</h2>
+          <button id="btnCloseSettings" class="icon-btn close-btn" aria-label="关闭">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div class="form-group">
+            <label for="apiKey">DeepSeek API Key</label>
+            <div class="input-with-toggle">
+              <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+              <button id="toggleApiKey" class="icon-btn eye-btn" aria-label="显示/隐藏">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="apiUrl">API 地址</label>
+            <input type="url" id="apiUrl" value="https://api.deepseek.com/v1/chat/completions" placeholder="https://api.deepseek.com/v1/chat/completions">
+          </div>
+          <div class="form-group">
+            <label for="modelSelect">模型选择</label>
+            <select id="modelSelect">
+              <option value="deepseek-chat" selected>DeepSeek-V3 (deepseek-chat)</option>
+              <option value="deepseek-reasoner">DeepSeek-R1 (deepseek-reasoner)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>温度 (Temperature): <span id="tempValue">0.7</span></label>
+            <input type="range" id="temperature" min="0" max="1.5" step="0.1" value="0.7">
+          </div>
+          <button id="btnSaveSettings" class="btn btn-gold">保存设置</button>
+          <p class="settings-note">🔒 API Key 仅保存在本地设备，不会上传至任何服务器</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 输入表单区 -->
+      <section id="inputSection" class="card input-card">
+        <div class="card-header">
+          <h2>📋 占卜数据输入</h2>
+        </div>
+        <div class="card-body">
+          <!-- 占卜体系选择 -->
+          <div class="form-group">
+            <label>占卜体系</label>
+            <div class="system-tabs">
+              <button class="tab-btn active" data-system="易经六爻">易经六爻</button>
+              <button class="tab-btn" data-system="梅花易数">梅花易数</button>
+              <button class="tab-btn" data-system="紫微斗数">紫微斗数</button>
+              <button class="tab-btn" data-system="塔罗牌">塔罗牌</button>
+              <button class="tab-btn" data-system="其他">其他</button>
+            </div>
+          </div>
+
+          <!-- 问占事项 -->
+          <div class="form-group">
+            <label for="question">问占事项</label>
+            <input type="text" id="question" placeholder="例：事业发展方向、感情走向、财运吉凶...">
+          </div>
+
+          <!-- 排盘/抽牌数据 -->
+          <div class="form-group">
+            <label for="divinationData">排盘 / 抽牌数据</label>
+            <textarea id="divinationData" rows="6" placeholder="请输入完整的排盘信息或抽牌结果...&#10;&#10;示例（六爻）：&#10;起卦时间：2026年4月7日 未时&#10;主卦：天火同人（乾宫）&#10;变卦：天雷无妄&#10;动爻：四爻&#10;&#10;示例（塔罗）：&#10;牌阵：凯尔特十字&#10;1(现状)：权杖三正位&#10;2(阻碍)：宝剑骑士逆位&#10;..."></textarea>
+          </div>
+
+          <!-- 补充信息 -->
+          <div class="form-group">
+            <label for="extraInfo">补充信息（可选）</label>
+            <textarea id="extraInfo" rows="3" placeholder="求测人基本信息、已知背景、特别需要关注的方向等..."></textarea>
+          </div>
+
+          <!-- 提交按钮 -->
+          <button id="btnSubmit" class="btn btn-primary btn-lg">
+            <span class="btn-text">开始解析</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 结果展示区 -->
+      <section id="resultSection" class="card result-card hidden">
+        <div class="card-header result-header">
+          <h2>📜 解析报告</h2>
+          <div class="result-actions">
+            <button id="btnShare" class="icon-btn" title="分享报告">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+            <button id="btnCopy" class="icon-btn" title="复制报告">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button id="btnNewQuery" class="icon-btn" title="新的查询">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="resultContent" class="result-content">
+            <!-- AI生成的内容将渲染在这里 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 加载状态 -->
+      <section id="loadingSection" class="loading-section hidden">
+        <div class="loading-animation">
+          <div class="bagua-spinner">
+            <span>☯</span>
+          </div>
+          <p class="loading-text">天机推演中...</p>
+          <p class="loading-sub" id="loadingStatus">正在连接 DeepSeek AI</p>
+        </div>
+      </section>
+
+      <!-- 历史记录 -->
+      <section id="historySection" class="card history-card">
+        <div class="card-header" id="historyToggle">
+          <h2>📚 历史记录</h2>
+          <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="card-body history-body collapsed" id="historyBody">
+          <div id="historyList" class="history-list">
+            <p class="empty-hint">暂无历史记录</p>
+          </div>
+          <button id="btnClearHistory" class="btn btn-outline btn-sm hidden">清空历史</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="app-footer">
+      <p>易理解析智库 PRO · 多维神秘学辅助解析</p>
+    </footer>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const splash = document.getElementById('splashScreen');
+      setTimeout(() => {
+        splash.classList.add('fade-out');
+        setTimeout(() => splash.remove(), 600);
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
