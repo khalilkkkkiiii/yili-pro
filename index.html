@@ -228,6 +228,10 @@
         splash.classList.add('fade-out');
         setTimeout(() => splash.remove(), 600);
       }, 1200);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     });
   </script>
 </body>
